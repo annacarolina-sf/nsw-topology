@@ -43,6 +43,8 @@ export const NodeFormModal: React.FC<Props> = ({ node, thresholdOptions, hostNam
   const [uptimeField, setUptimeField] = useState(node?.uptimeField || '');
   const [hyperlink, setHyperlink] = useState(node?.hyperlink || '');  // MODIF
   const [hyperlinkLabel, setHyperlinkLabel] = useState(node?.hyperlinkLabel || '');  // MODIF
+  const [positionX, setPositionX] = useState(node?.positionX || 200);  // MODIF
+  const [positionY, setPositionY] = useState(node?.positionY || 200);  // MODIF
   const [textColor, setTextColor] = useState(node?.textColor || DEFAULT_TEXT_COLOR);
   const [iconSize, setIconSize] = useState(String(node?.iconSize || DEFAULT_ICON_SIZE));
   const [iconColor, setIconColor] = useState(node?.iconColor || DEFAULT_ICON_COLOR);
@@ -166,8 +168,8 @@ export const NodeFormModal: React.FC<Props> = ({ node, thresholdOptions, hostNam
       hostName,
       ip,
       icon: showIcon ? icon : '',
-      positionX: node?.positionX || 200,
-      positionY: node?.positionY || 200,
+      positionX, // MODIF //: node?.positionX || 200,
+      positionY, // MODIF //: node?.positionY || 200,
       width: node?.width || DEFAULT_NODE_WIDTH,
       height: node?.height || DEFAULT_NODE_HEIGHT,
       pingField,
@@ -300,6 +302,17 @@ export const NodeFormModal: React.FC<Props> = ({ node, thresholdOptions, hostNam
         </Field>
         <Field label="Label">
           <Input value={hyperlinkLabel} onChange={(e) => setHyperlinkLabel(e.currentTarget.value)} />
+        </Field>
+      </div>
+
+      {/* MODIF: Adicionando campo para as coordenadas */}
+      <div style={SECTION_HEADER}>◎ Coordinates</div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        <Field label="Position X">
+          <Input value={positionX} onChange={(e) => setPositionX(Number(e.currentTarget.value))} />
+        </Field>
+        <Field label="Position Y">
+          <Input value={positionY} onChange={(e) => setPositionY(Number(e.currentTarget.value))} />
         </Field>
       </div>
 
