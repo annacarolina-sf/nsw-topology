@@ -41,6 +41,8 @@ export type TopologyNodeData = {
   isBackgroundFixed: boolean; // MODIF
   isEditable: boolean; // MODIF
   align: string; // MODIF
+  positionX: number; // MODIF
+  positionY: number; // MODIF
 };
 
 type TopologyNodeType = Node<TopologyNodeData, 'topology'>;
@@ -57,7 +59,7 @@ const handleStyle: React.CSSProperties = {
 };
 
 export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType>) => {
-  const { label, icon, statusColor, textSize, iconSize, backgroundColor, isBackgroundFixed, isEditable, align } = data; // MODIF
+  const { label, icon, statusColor, textSize, iconSize, backgroundColor, isBackgroundFixed, isEditable, align, positionX, positionY } = data; // MODIF
   const [hovered, setHovered] = useState(false);
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null); // MODIF
   const nodeRef = useRef<HTMLDivElement>(null);
@@ -142,12 +144,12 @@ export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType
           position="bottom-right"
           minWidth={80}
           minHeight={60}
-          style={{ 
-            background: 'transparent', 
-            border: 'none', 
-            width: 14, 
-            height: 14, 
-            cursor: 'se-resize', 
+          style={{
+            background: 'transparent',
+            border: 'none',
+            width: 14,
+            height: 14,
+            cursor: 'se-resize',
             transform: 'translate(6px, 6px)', // MODIF: deslocando para fora para não interferir com o handle do canto
           }}
         >
@@ -174,6 +176,28 @@ export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType
       {renderHandles(Position.Left, 'y')}
       {renderHandles(Position.Right, 'y')}
       {renderCornerHandles()}
+
+      {/* MODIF: Adicionando as coordenadas abaixo do node para melhor alinhamento */}
+      {isEditable && (
+        <div
+          style={{
+            position: 'absolute',
+            top: '100%',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            marginTop: 4,
+            fontSize: 10,
+            color: '#888',
+            whiteSpace: 'nowrap',
+            pointerEvents: 'none',
+            userSelect: 'none',
+            // opacity: handleOpacity,
+            // transition: 'opacity 0.2s ease',
+          }}
+        >
+          X: {positionX} · Y: {positionY}
+        </div>
+      )}
 
       <div
         ref={nodeRef}

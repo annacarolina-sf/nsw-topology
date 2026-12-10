@@ -52,6 +52,8 @@ export const WeathermapEdge = memo(
     style,
     source,
     target,
+    sourceHandleId, 
+    targetHandleId,
   }: EdgeProps<WeathermapEdgeType>) => {
     const edgeColor = data?.edgeColor || '#4b5563';
     const edgeWidth = (data?.edgeWidth || 2);
@@ -81,8 +83,8 @@ export const WeathermapEdge = memo(
 
     // MODIF
     const isCornerToCorner =
-      cornerHandles.includes(data?.sourceHandle ?? '') &&
-      cornerHandles.includes(data?.targetHandle ?? '');
+      cornerHandles.includes(sourceHandleId ?? '') &&
+      cornerHandles.includes(targetHandleId ?? '');
 
     // MODIF
     const [edgePath, labelX, labelY] = isCornerToCorner
@@ -126,6 +128,12 @@ export const WeathermapEdge = memo(
       if (!link) return;
       window.open(link, '_blank')
     }
+
+    console.log({
+      sourceHandle: sourceHandleId,
+      targetHandle: targetHandleId,
+      data,
+    });
 
     return (
       <>

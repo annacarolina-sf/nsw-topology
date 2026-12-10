@@ -455,6 +455,8 @@ export const CanvasRenderer: React.FC<Props> = ({
             height: node.height || DEFAULT_NODE_HEIGHT,
             isEditable: appearance.allowEditing,
             align: node.align,
+            positionX: node.positionX,
+            positionY: node.positionY,
           },
         };
       }),
