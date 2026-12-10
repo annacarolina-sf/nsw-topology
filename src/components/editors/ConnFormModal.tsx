@@ -32,6 +32,8 @@ interface Props {
 export const ConnFormModal: React.FC<Props> = ({ conn, thresholdOptions, pendingConn, nodes, hostFieldMap, hosts, onSave, onCancel }) => {
   const [sourceId, setSourceId] = useState(conn?.sourceId || pendingConn?.sourceId || '');
   const [targetId, setTargetId] = useState(conn?.targetId || pendingConn?.targetId || '');
+  const [sourceHandle, setSourceHandle] = useState(conn?.sourceHandle || pendingConn?.sourceHandle || 'bottom'); // MODIF
+  const [targetHandle, setTargetHandle] = useState(conn?.targetHandle || pendingConn?.targetHandle || 'top');   // MODIF
   const [interfaceName, setInterfaceName] = useState(conn?.interfaceName || '');
   const [alias, setAlias] = useState(conn?.alias || '');
   const [observation, setObservation] = useState(conn?.observation || ''); // MODIF
@@ -57,6 +59,16 @@ export const ConnFormModal: React.FC<Props> = ({ conn, thresholdOptions, pending
     { label: 'Center Right', value: 'centerRight' },
     { label: 'Right', value: 'right' },
   ]
+
+  // MODIF
+  const handleOpts = [
+    'top-left',
+    'top-right',
+    'bottom-left',
+    'bottom-right',
+    ...['top', 'bottom', 'left', 'right'].flatMap(side =>
+      Array.from({ length: 3 }, (_, i) => `${side}-${i + 1}`)),
+  ].map((id) => ({ value: id, label: id }));
 
   const nodeOpts = nodes.map((n) => ({ value: n.id, label: n.name }));
   const isFromDrag = !!pendingConn;
@@ -164,8 +176,8 @@ export const ConnFormModal: React.FC<Props> = ({ conn, thresholdOptions, pending
       id: conn?.id || `conn-${Date.now()}`,
       sourceId,
       targetId,
-      sourceHandle: conn?.sourceHandle || pendingConn?.sourceHandle || 'bottom',
-      targetHandle: conn?.targetHandle || pendingConn?.targetHandle || 'top',
+      sourceHandle, // MODIF //: conn?.sourceHandle || pendingConn?.sourceHandle || 'bottom',
+      targetHandle, // MODIF //: conn?.targetHandle || pendingConn?.targetHandle || 'top',
       capacity: Number(capacity) || 1000,
       interfaceName,
       alias,
@@ -207,6 +219,26 @@ export const ConnFormModal: React.FC<Props> = ({ conn, thresholdOptions, pending
             options={nodeOpts}
             value={targetId}
             onChange={(v) => setTargetId(v.value || '')}
+            isDisabled={isFromDrag}
+          />
+        </Field>
+      </div>
+
+      {/* MODIF: Adicionando opção para trocar os pontos de conexão */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        <Field label="Source Handle">
+          <Select
+            options={handleOpts}
+            value={sourceHandle}
+            onChange={(v) => setSourceHandle(v.value || 'bottom')}
+            isDisabled={isFromDrag}
+          />
+        </Field>
+        <Field label="Target Handle">
+          <Select
+            options={handleOpts}
+            value={targetHandle}
+            onChange={(v) => setTargetHandle(v.value || 'top')}
             isDisabled={isFromDrag}
           />
         </Field>
