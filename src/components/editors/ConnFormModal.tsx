@@ -176,16 +176,14 @@ export const ConnFormModal: React.FC<Props> = ({ conn, thresholdOptions, pending
       id: conn?.id || `conn-${Date.now()}`,
       sourceId,
       targetId,
-      sourceHandle, // MODIF //: conn?.sourceHandle || pendingConn?.sourceHandle || 'bottom',
-      targetHandle, // MODIF //: conn?.targetHandle || pendingConn?.targetHandle || 'top',
+      sourceHandle, // MODIF 
+      targetHandle, // MODIF 
       capacity: Number(capacity) || 1000,
       interfaceName,
       alias,
       observation,
       distance,
       hyperlinkWhenDown,
-      // hyperlink,
-      // hyperlinkLabel,
       hyperlinks: validHyperlinks,
       alignLabel,
       lineStyle,

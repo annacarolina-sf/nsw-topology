@@ -100,8 +100,6 @@ export interface ConnectionConfig {
   distance?: number; // MODIF
   alignLabel: string; // MODIF
   hyperlinkWhenDown?: string; // MODIF
-  // hyperlink: string; // MODIF
-  // hyperlinkLabel: string; // MODIF
   hyperlinks?: HyperlinkData[]; // MODIF
   lineStyle: string;
   animated: boolean;

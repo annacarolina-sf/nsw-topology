@@ -1,9 +1,8 @@
 import React, { memo } from 'react'; // TODO: useState
 import { getValueFormat, formattedValueToString } from '@grafana/data';
-import { BaseEdge, EdgeLabelRenderer, getBezierPath, type EdgeProps, type Edge } from '@xyflow/react';
+import { BaseEdge, EdgeLabelRenderer, getBezierPath, getStraightPath, type EdgeProps, type Edge } from '@xyflow/react';
 import { COLORS, FONT } from '../../styles/tokens';
 import { getThresholdColor } from '../../data/parser'
-// import { EdgeDetailsModal } from 'components/details/EdgeDetailsModal';
 import { DEFAULT_ALIGN } from '../../constants';
 import { HyperlinkData, ThresholdsConfig } from 'types';
 
@@ -31,11 +30,11 @@ export type WeathermapEdgeData = {
   distance?: number; // MODIF
   alignLabel: string; // MODIF
   hyperlinkWhenDown?: string; // MODIF
-  // hyperlink: string; // MODIF
-  // hyperlinkLabel: string; // MODIF
   hyperlinks?: HyperlinkData[]; // MODIF
   customMetrics?: any[];
   thresholdOptions: ThresholdsConfig[]; // MODIF
+  sourceHandle: string; // MODIF
+  targetHandle: string; // MODIF
 };
 
 export type WeathermapEdgeType = Edge<WeathermapEdgeData, 'weathermap'>;
@@ -72,14 +71,43 @@ export const WeathermapEdge = memo(
       left: '-180%',
     };
 
-    const [edgePath, labelX, labelY] = getBezierPath({
-      sourceX,
-      sourceY,
-      targetX,
-      targetY,
-      sourcePosition,
-      targetPosition,
-    });
+    // MODIF: Fazendo as conexões entre cantos ficarem em linha reta
+    const cornerHandles = [
+      'top-left',
+      'top-right',
+      'bottom-left',
+      'bottom-right',
+    ];
+
+    // MODIF
+    const isCornerToCorner =
+      cornerHandles.includes(data?.sourceHandle ?? '') &&
+      cornerHandles.includes(data?.targetHandle ?? '');
+
+    // MODIF
+    const [edgePath, labelX, labelY] = isCornerToCorner
+      ? getStraightPath({
+        sourceX,
+        sourceY,
+        targetX,
+        targetY,
+      })
+      : getBezierPath({
+        sourceX,
+        sourceY,
+        targetX,
+        targetY,
+        sourcePosition,
+        targetPosition,
+      });
+    // const [edgePath, labelX, labelY] = getBezierPath({
+    //   sourceX,
+    //   sourceY,
+    //   targetX,
+    //   targetY,
+    //   sourcePosition,
+    //   targetPosition,
+    // });
 
     let dashArray: string | undefined;
     if (lineStyle === 'dashed') {
@@ -202,7 +230,7 @@ export const WeathermapEdge = memo(
         )}
 
         {/* MODIF: Adicionando um link pra outro dashboard quando a conn estiver down */}
-        { isRed && data?.hyperlinkWhenDown && (
+        {isRed && data?.hyperlinkWhenDown && (
           <EdgeLabelRenderer>
             <div
               style={{
