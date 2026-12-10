@@ -142,7 +142,14 @@ export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType
           position="bottom-right"
           minWidth={80}
           minHeight={60}
-          style={{ background: 'transparent', border: 'none', width: 14, height: 14, cursor: 'se-resize' }}
+          style={{ 
+            background: 'transparent', 
+            border: 'none', 
+            width: 14, 
+            height: 14, 
+            cursor: 'se-resize', 
+            transform: 'translate(6px, 6px)', // MODIF: deslocando para fora para não interferir com o handle do canto
+          }}
         >
           <svg width="10" height="10" viewBox="0 0 10 10" style={{ display: 'block' }}>
             <path
