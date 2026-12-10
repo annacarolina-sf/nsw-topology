@@ -85,6 +85,33 @@ export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType
       />
     ));
 
+  // MODIF: Adicionando handles nos cantos
+  const renderCornerHandles = () => {
+    const corners = [
+      { id: 'top-left', position: Position.Top, left: 0 },
+      { id: 'top-right', position: Position.Top, left: '100%' },
+      { id: 'bottom-left', position: Position.Bottom, left: 0 },
+      { id: 'bottom-right', position: Position.Bottom, left: '100%' },
+    ];
+
+    return corners.map(({ id, position, left }) => (
+      <Handle
+        key={id}
+        type="source"
+        position={position}
+        id={id}
+        style={{
+          ...handleStyle,
+          left,
+          opacity: handleOpacity,
+          pointerEvents: isEditable ? 'auto' : 'none',
+        }}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      />
+    ));
+  };
+
   // MODIF: Permitindo que o mouse entre no tooltip
   const handleMouseEnter = () => {
     if (hideTimeoutRef.current) {
@@ -101,7 +128,7 @@ export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType
 
   // MODIF: Adicionando opções de alinhamento
   const getAlignOptions = (align: string) => {
-    switch(align) {
+    switch (align) {
       case 'top': return 'flex-start';
       case 'bottom': return 'flex-end';
       default: return 'center';
@@ -139,6 +166,7 @@ export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType
       {renderHandles(Position.Bottom, 'x')}
       {renderHandles(Position.Left, 'y')}
       {renderHandles(Position.Right, 'y')}
+      {renderCornerHandles()}
 
       <div
         ref={nodeRef}
