@@ -155,7 +155,7 @@ export const ThresholdsFormModal: React.FC<Props> = ({
                 {(thresholdsGroups ?? []).map((group, groupIdx) => (
                     <>
                         <div style={tooltipDivider} />
-                        
+
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, marginTop: 20 }}>
                             <label
                                 style={{
@@ -261,6 +261,13 @@ export const ThresholdsFormModal: React.FC<Props> = ({
                         Save
                     </Button>
                 </Modal.ButtonRow>
+                <span style={{
+                    display: 'block',
+                    textAlign: 'right',
+                    fontSize: '10px',
+                    color: '#999',
+                    marginTop: '8px'
+                }}>Última versão: 03/11/2026</span>
             </div>
         </Modal>
     );

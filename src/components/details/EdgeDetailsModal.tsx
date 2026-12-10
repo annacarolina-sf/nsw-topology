@@ -246,7 +246,7 @@ export const EdgeDetailsModal: React.FC<Props> = ({ data, source, target, thresh
                     <div style={{ ...tooltipLabel, marginBottom: 2 }}>Hyperlinks:</div>
                 </>
             )}
-            {data?.hyperlinks.map((hyperlinkData: HyperlinkData, idx: number) => (
+            {data?.hyperlinks?.map((hyperlinkData: HyperlinkData, idx: number) => (
                 <div style={{ ...tooltipRow, cursor: 'pointer' }} onClick={() => window.open(hyperlinkData.hyperlink, '_blank')}>
                     <span>🔗</span>
                     <span style={{ color: COLORS.textSecondary }}>{hyperlinkData.hyperlinkLabel}</span>
