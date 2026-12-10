@@ -59,7 +59,7 @@ const handleStyle: React.CSSProperties = {
 export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType>) => {
   const { label, icon, statusColor, textSize, iconSize, backgroundColor, isBackgroundFixed, isEditable, align } = data; // MODIF
   const [hovered, setHovered] = useState(false);
-  const hideTimeoutRef = useRef<NodeJS.Timeout | null>(null); // MODIF
+  const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null); // MODIF
   const nodeRef = useRef<HTMLDivElement>(null);
   const iconUri = getIconDataUriColored(icon, COLORS.textWhite);
   const handleOpacity = isEditable && hovered ? 0.6 : 0;
