@@ -1,5 +1,5 @@
 import React, { memo, useState, useRef } from 'react';
-import { Handle, Position, NodeResizeControl, type NodeProps, type Node } from '@xyflow/react';
+import { Handle, Position, NodeResizeControl, useInternalNode, type NodeProps, type Node } from '@xyflow/react';
 import { getIconDataUriColored } from '../icons';
 import {
   COLORS,
@@ -58,7 +58,7 @@ const handleStyle: React.CSSProperties = {
   opacity: 0.6,
 };
 
-export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType>) => {
+export const TopologyNode = memo(({ id, data, selected }: NodeProps<TopologyNodeType>) => {
   const { label, icon, statusColor, textSize, iconSize, backgroundColor, isBackgroundFixed, isEditable, align, positionX, positionY } = data; // MODIF
   const [hovered, setHovered] = useState(false);
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null); // MODIF
@@ -67,6 +67,11 @@ export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType
   const handleOpacity = isEditable && hovered ? 0.6 : 0;
   const positions = ['25%', '50%', '75%'];
   const [showNodeDetailModal, setShowNodeDetailModal] = useState(false); // MODIF
+
+  // MODIF
+  const internalNode = useInternalNode(id);
+  const currentX = internalNode?.position.x ?? positionX;
+  const currentY = internalNode?.position.y ?? positionY;
 
   // MODIF
   const renderHandles = (side: Position, axis: 'x' | 'y') =>
@@ -195,7 +200,7 @@ export const TopologyNode = memo(({ data, selected }: NodeProps<TopologyNodeType
             // transition: 'opacity 0.2s ease',
           }}
         >
-          X: {positionX} · Y: {positionY}
+          X: {Math.trunc(currentX)} · Y: {Math.trunc(currentY)}
         </div>
       )}
 

@@ -43,8 +43,6 @@ export const NodeFormModal: React.FC<Props> = ({ node, thresholdOptions, hostNam
   const [uptimeField, setUptimeField] = useState(node?.uptimeField || '');
   const [hyperlink, setHyperlink] = useState(node?.hyperlink || '');  // MODIF
   const [hyperlinkLabel, setHyperlinkLabel] = useState(node?.hyperlinkLabel || '');  // MODIF
-  const [positionX, setPositionX] = useState(node?.positionX || 200);  // MODIF
-  const [positionY, setPositionY] = useState(node?.positionY || 200);  // MODIF
   const [textColor, setTextColor] = useState(node?.textColor || DEFAULT_TEXT_COLOR);
   const [iconSize, setIconSize] = useState(String(node?.iconSize || DEFAULT_ICON_SIZE));
   const [iconColor, setIconColor] = useState(node?.iconColor || DEFAULT_ICON_COLOR);
@@ -53,6 +51,50 @@ export const NodeFormModal: React.FC<Props> = ({ node, thresholdOptions, hostNam
   // const [backgroundColor, setBackgroundColor] = useState(isBackgroundFixed ? node?.backgroundColor || DEFAULT_FIXED_BACKGROUND_COLOR : ''); // MODIF
   const [backgroundColor, setBackgroundColor] = useState(node?.backgroundColor || ''); // MODIF
   const [align, setAlign] = useState(node?.align || DEFAULT_ALIGN); // MODIF
+
+  // MODIF
+  const [positionX, setPositionX] = useState(node?.positionX || 200);
+  const [positionY, setPositionY] = useState(node?.positionY || 200);
+  const [positionXInput, setPositionXInput] = useState(String(Math.trunc(positionX)));
+  const [positionYInput, setPositionYInput] = useState(String(Math.trunc(positionY)));
+
+  // MODIF
+  const handlePositionChange = (
+    value: string,
+    setInput: (value: string) => void,
+    setPosition: (value: number) => void
+  ) => {
+    if (value.trim() === '' || value === '-') {
+      setInput(value);
+      return;
+    }
+
+    const truncated = Math.trunc(Number(value));
+    if (Number.isFinite(truncated)) {
+      setInput(value);
+      setPosition(truncated);
+    }
+  };
+
+  // MODIF
+  const handlePositionBlur = (
+    value: string,
+    position: number,
+    setInput: (value: string) => void,
+    setPosition: (value: number) => void
+  ) => {
+    const number = Number(value);
+
+    if (value.trim() === '' || !Number.isFinite(number)) {
+      setInput(String(Math.trunc(position)));
+      return;
+    }
+
+    const truncated = Math.trunc(number);
+
+    setPosition(truncated);
+    setInput(String(truncated));
+  };
 
   const alignOptions = [
     { label: 'Top', value: 'top' },
@@ -168,8 +210,8 @@ export const NodeFormModal: React.FC<Props> = ({ node, thresholdOptions, hostNam
       hostName,
       ip,
       icon: showIcon ? icon : '',
-      positionX, // MODIF //: node?.positionX || 200,
-      positionY, // MODIF //: node?.positionY || 200,
+      positionX, // MODIF 
+      positionY, // MODIF
       width: node?.width || DEFAULT_NODE_WIDTH,
       height: node?.height || DEFAULT_NODE_HEIGHT,
       pingField,
@@ -309,10 +351,22 @@ export const NodeFormModal: React.FC<Props> = ({ node, thresholdOptions, hostNam
       <div style={SECTION_HEADER}>◎ Coordinates</div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
         <Field label="Position X">
-          <Input value={positionX} onChange={(e) => setPositionX(Number(e.currentTarget.value))} />
+          <Input
+            type="number"
+            step={1}
+            value={positionXInput}
+            onChange={(e) => handlePositionChange(e.currentTarget.value, setPositionXInput, setPositionX)}
+            onBlur={() => handlePositionBlur(positionXInput, positionX, setPositionXInput, setPositionX)}
+          />
         </Field>
         <Field label="Position Y">
-          <Input value={positionY} onChange={(e) => setPositionY(Number(e.currentTarget.value))} />
+          <Input
+            type="number"
+            step={1}
+            value={positionYInput}
+            onChange={(e) => handlePositionChange(e.currentTarget.value, setPositionYInput, setPositionY)}
+            onBlur={() => handlePositionBlur(positionYInput, positionY, setPositionYInput, setPositionY)}
+          />
         </Field>
       </div>
 
@@ -356,7 +410,7 @@ export const NodeFormModal: React.FC<Props> = ({ node, thresholdOptions, hostNam
                 checked={isBackgroundFixed}
                 onChange={(e) => {
                   setIsBackgroundFixed(e.target.checked);
-                  if(e.target.checked) setBackgroundColor(DEFAULT_FIXED_BACKGROUND_COLOR);
+                  if (e.target.checked) setBackgroundColor(DEFAULT_FIXED_BACKGROUND_COLOR);
                   else setBackgroundColor('');
                 }}
                 style={{ accentColor: COLORS.accent }}
