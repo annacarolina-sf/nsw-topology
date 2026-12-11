@@ -267,7 +267,7 @@ export const ThresholdsFormModal: React.FC<Props> = ({
                     fontSize: '10px',
                     color: '#999',
                     marginTop: '8px'
-                }}>Última versão: 10/12/2026, 16:13</span>
+                }}>Última versão: 11/12/2026, 10:14</span>
             </div>
         </Modal>
     );
